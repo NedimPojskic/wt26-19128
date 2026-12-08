@@ -1,0 +1,75 @@
+a) KOJOM HTTP METODOM SE SALJE ZAHTJEV?
+
+Zahtjev za glavnu stranicu (prvi u listi, Type = html):
+   Metoda: GET
+   Status: ______ (npr. 200 ili 301/302 ako postoji preusmjeravanje)
+
+Svi ostali zahtjevi (slike, CSS, JavaScript, fontovi) takodjer se salju
+metodom GET
+
+------------------------------------------------------------------------
+
+b) VRIJEME DO PRVOG I POSLJEDNJEG ODGOVORA
+
+Rezultati:
+   Prvi odgovor od servera stigao nakon:      3.35 s
+   Posljednji odgovor stigao nakon:           44 ms
+
+------------------------------------------------------------------------
+
+c) ZAHTJEV I ODGOVOR ZA DOBAVLJANJE SLIKE
+
+Odabrana slika:
+   URL:     https://etf.unsa.ba/uploads/passport_mobu9o_0f980f8aa7.png
+   Status:  200
+
+Velicina tijela odgovora:
+   Size: 11.87  kB
+   Transferred (preneseno mrezom): 12.10 kB
+   Content-Length (iz odgovora):   11869 B
+
+---- ZAGLAVLJA ZAHTJEVA (Request Headers) ----
+
+GET /uploads/passport_mobu9o_0f980f8aa7.png HTTP/2
+Host: etf.unsa.ba
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:152.0) Gecko/20100101 Firefox/152.0
+Accept: image/avif,image/webp,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5
+Accept-Language: en-US,en;q=0.9
+Accept-Encoding: gzip, deflate, br, zstd
+Sec-GPC: 1
+Connection: keep-alive
+Referer: https://etf.unsa.ba/
+Sec-Fetch-Dest: image
+Sec-Fetch-Mode: no-cors
+Sec-Fetch-Site: same-origin
+Priority: u=5, i
+TE: trailers
+
+---- ZAGLAVLJA ODGOVORA (Response Headers) ----
+
+HTTP/2 200 
+server: nginx/1.24.0
+date: Tue, 08 Dec 2026 16:43:54 GMT
+content-type: image/png
+content-length: 11869
+last-modified: Fri, 03 Oct 2025 17:06:58 GMT
+etag: "68e002b2-2e5d"
+accept-ranges: bytes
+X-Firefox-Spdy: h2
+
+------------------------------------------------------------------------
+
+d) ZAGLAVLJE U KOJEM PISE KOJI PRETRAZIVAC KORISTITE
+
+   User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:152.0) Gecko/20100101 Firefox/152.0
+
+------------------------------------------------------------------------
+
+e) UKUPAN BROJ ZAHTJEVA
+
+Na dnu Network kartice (statusna traka) pise npr.:
+   "N requests, X kB / Y kB transferred, Finish: Z s"
+
+   Ukupan broj zahtjeva (N):     57
+   Ukupno preneseno:             12.04 MB
+   Finish:                       4.64 s
