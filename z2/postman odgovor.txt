@@ -1,0 +1,142 @@
+{
+    "page": 1,
+    "results": [
+        {
+            "adult": false,
+            "backdrop_path": "/QNE9Ihuas4duMHJYGQgAcuRtXz.jpg",
+            "genre_ids": [
+                27,
+                9648,
+                878
+            ],
+            "id": 1083381,
+            "title": "Backrooms",
+            "original_language": "en",
+            "original_title": "Backrooms",
+            "overview": "A strange doorway appears in the basement of a furniture showroom.",
+            "popularity": 36.2209,
+            "poster_path": "/rhGx6E3qRNMgj3i5su2oukNHwIQ.jpg",
+            "release_date": "2026-05-27",
+            "softcore": false,
+            "video": false,
+            "vote_average": 6.979,
+            "vote_count": 4282
+        },
+        {
+            "adult": false,
+            "backdrop_path": "/oSfr8vKxMWVYlA3UZRP2sLSeYSe.jpg",
+            "genre_ids": [
+                99
+            ],
+            "id": 1485879,
+            "title": "Backrooms",
+            "original_language": "es",
+            "original_title": "Trastiendas",
+            "overview": "In the heart of a Lima in transformation towards a new normal, a group of young filmmakers delves into the back rooms of three shopkeepers at the emblematic intersection of Quilca and Camaná. The nostalgia, yearnings and challenges of everyday life weave a story about the random passing of time and the aspirations shared by characters and filmmakers in the search for an uncertain future.",
+            "popularity": 0.4382,
+            "poster_path": "/f0VxJcxIKMPLlkkpWvNaThcUQdu.jpg",
+            "release_date": "2025-06-13",
+            "softcore": false,
+            "video": false,
+            "vote_average": 0,
+            "vote_count": 0
+        },
+        {
+            "adult": false,
+            "backdrop_path": "/yZbJMaQkA2DmxwOaeJOviruSsji.jpg",
+            "genre_ids": [
+                27,
+                9648
+            ],
+            "id": 1463700,
+            "title": "Amityville Backrooms",
+            "original_language": "en",
+            "original_title": "Amityville Backrooms",
+            "overview": "After visiting a house in Amityville, Keith finds himself suddenly transported to another realm within the home, with no way to get out. Every door he tries leads him back into the very part of the house that he first found himself in. Some theorize the film is a metaphor for dementia.",
+            "popularity": 0.8225,
+            "poster_path": "/fbfBFC5gELo8DAwa28j7gVj15hM.jpg",
+            "release_date": "2024-09-05",
+            "softcore": false,
+            "video": false,
+            "vote_average": 4.3,
+            "vote_count": 5
+        },
+        {
+            "adult": false,
+            "backdrop_path": null,
+            "genre_ids": [],
+            "id": 1816564,
+            "title": "Backrooms Bigfoot",
+            "original_language": "en",
+            "original_title": "Backrooms Bigfoot",
+            "overview": "Two strangers wake up trapped in the endless Backrooms and are pursued by a massive, supernatural Bigfoot creature lurking in the maze. As the reality around them is revealed, they must fight to survive and find a way out before the situation kills them.",
+            "popularity": 0.1296,
+            "poster_path": null,
+            "release_date": "",
+            "softcore": false,
+            "video": false,
+            "vote_average": 0,
+            "vote_count": 0
+        },
+        {
+            "adult": false,
+            "backdrop_path": null,
+            "genre_ids": [
+                27,
+                9648,
+                878
+            ],
+            "id": 1866921,
+            "title": "Untitled Backrooms Sequel",
+            "original_language": "en",
+            "original_title": "Untitled Backrooms Sequel",
+            "overview": "Plot TBA.",
+            "popularity": 0,
+            "poster_path": null,
+            "release_date": "",
+            "softcore": false,
+            "video": false,
+            "vote_average": 0,
+            "vote_count": 0
+        },
+        {
+            "adult": false,
+            "backdrop_path": null,
+            "genre_ids": [
+                9648,
+                27
+            ],
+            "id": 1712054,
+            "title": "Escape The Backrooms: Playrooms (Found Footage)",
+            "original_language": "en",
+            "original_title": "Escape The Backrooms: Playrooms (Found Footage)",
+            "overview": "A found footage tape of a man lost in the vastness of the backrooms, in which he stumbles into the playrooms where a terrifying entity awaits him",
+            "popularity": 0.1757,
+            "poster_path": "/9mSqCdi1ZzVEEu00wY8X8HE2QoE.jpg",
+            "release_date": "2022-04-16",
+            "softcore": false,
+            "video": true,
+            "vote_average": 10,
+            "vote_count": 1
+        },
+        {
+            "adult": false,
+            "backdrop_path": null,
+            "genre_ids": [],
+            "id": 1487539,
+            "title": "The Backrooms of Kelly’s",
+            "original_language": "en",
+            "original_title": "The Backrooms of Kelly’s",
+            "overview": "An insight into the lives and functionality of two of Kelly’s most esteemed workers, milk cage woman and brush woman, who despite advanced opposition, both find a way to find happiness.",
+            "popularity": 0.0181,
+            "poster_path": null,
+            "release_date": "",
+            "softcore": false,
+            "video": true,
+            "vote_average": 0,
+            "vote_count": 0
+        }
+    ],
+    "total_pages": 1,
+    "total_results": 7
+}
