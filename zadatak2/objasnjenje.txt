@@ -1,0 +1,49 @@
+LV7 - ZADATAK 2: OBJASNJENJE
+
+1. Zasto Express "izvjestaj" tumaci kao vrijednost parametra id?
+
+Ruta /ponude/:id znaci: "/ponude/ + bilo koji jedan segment putanje".
+Dio ":id" je parametar (placeholder) i poklapa se sa BILO KOJIM tekstom
+koji nema kosu crtu, a ne samo sa brojevima. Zato se i adresa
+/ponude/izvjestaj poklapa sa ovim sablonom, pri cemu je
+req.params.id === "izvjestaj".
+
+Express rute provjerava redom, onim redoslijedom kojim su registrovane
+(app.get / app.post / ...), i izvrsava PRVU koja se poklopi. Ako je
+/ponude/:id registrovana prva, ona preuzme zahtjev i ruta
+/ponude/izvjestaj se nikada ne dostigne.
+
+Rezultat testa sa pocetnom (pogresnom) verzijom
+(server_pogresan_redoslijed.js):
+   GET /ponude/1          -> 200, JSON ponude
+   GET /ponude/izvjestaj  -> 404, {"greska":"Ponuda sa id-em \"izvjestaj\" ne postoji."}
+Server trazi ponudu sa id-em "izvjestaj", ne nalazi je i vraca 404,
+iako izvjestaj postoji.
+
+
+2. Implementirano rjesenje: promjena redoslijeda (server.js)
+
+Specificnija ruta (/ponude/izvjestaj) se registruje PRIJE opcenite
+(/ponude/:id). Tada se zahtjev za /ponude/izvjestaj poklopi sa prvom
+rutom i izvrsi se, a ostali zahtjevi (/ponude/1, /ponude/2, ...) ne
+poklapaju se sa njom pa dolaze do /ponude/:id. Pojedinacna ponuda
+radi kao i prije.
+
+Opce pravilo: u Expressu se konkretne rute stavljaju iznad ruta sa
+parametrima.
+
+
+3. Drugi nacin (nije implementiran): promjena putanje izvjestaja
+
+Izvjestaj se premjesti na putanju koja se ne moze poklopiti sa
+/ponude/:id, tj. koja nema isti oblik "/ponude/<jedan segment>":
+   GET /izvjestaj/ponude        ili
+   GET /ponude-izvjestaj        ili
+   GET /ponude/izvjestaj/ukupno  (ima dva segmenta poslije /ponude/)
+Tada redoslijed registracije vise nije bitan jer se putanje ne
+preklapaju.
+
+Dodatna mogucnost (takodjer ne implementirana): ograniciti parametar
+:id na brojeve regularnim izrazom u putanji, npr. app.get('/ponude/:id(\\d+)', ...)
+u Express 4 (u Express 5 se to radi drugacije), pa se rijec "izvjestaj"
+ne poklapa sa tom rutom.
