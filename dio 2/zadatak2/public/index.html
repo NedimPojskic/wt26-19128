@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8">
+  <title>Stanje resursa</title>
+  <style>
+    .resurs { border: 1px solid #888; padding: 8px; margin-bottom: 8px; max-width: 400px; }
+    .greska { color: #b00020; }
+  </style>
+</head>
+<body>
+  <h1>Stanje resursa</h1>
+
+  <div class="resurs">
+    <h2>Sala</h2>
+    <div id="sala">Još nije učitano.</div>
+    <label><input type="checkbox" id="greskaSala"> Simuliraj grešku</label>
+  </div>
+
+  <div class="resurs">
+    <h2>Oprema</h2>
+    <div id="oprema">Još nije učitano.</div>
+    <label><input type="checkbox" id="greskaOprema"> Simuliraj grešku</label>
+  </div>
+
+  <button id="osvjezi">Osvježi</button>
+
+  <script src="resursi.js"></script>
+</body>
+</html>

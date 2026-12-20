@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8">
+  <title>Katalog</title>
+  <style>
+    .greska { color: #b00020; }
+  </style>
+</head>
+<body>
+  <h1>Pretraga kataloga</h1>
+
+  <form id="forma" action="#">
+    <label for="naziv">Naziv:</label>
+    <input type="text" id="naziv" name="naziv">
+
+    <label for="kategorija">Kategorija:</label>
+    <select id="kategorija" name="kategorija">
+      <option value="Sve">Sve</option>
+      <option value="Knjige">Knjige</option>
+      <option value="Elektronika">Elektronika</option>
+      <option value="Odjeća">Odjeća</option>
+      <option value="Sport">Sport</option>
+    </select>
+
+    <button type="button" id="trazi">Pretraži</button>
+  </form>
+
+  <div id="rezultati"></div>
+
+  <script src="pretraga.js"></script>
+</body>
+</html>

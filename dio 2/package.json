@@ -1,0 +1,12 @@
+{
+  "name": "wt-lv7-ajax",
+  "version": "1.0.0",
+  "description": "WT LV7 (2. dio) - AJAX",
+  "scripts": {
+    "zadatak1": "node zadatak1/server.js",
+    "zadatak2": "node zadatak2/server.js",
+    "zadatak3": "node zadatak3/server.js"
+  },
+  "license": "MIT",
+  "dependencies": { "express": "^4.21.0" }
+}
