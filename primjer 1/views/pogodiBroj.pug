@@ -1,0 +1,11 @@
+html
+  body
+    h1 Pogodi broj
+    p Preostalo pokušaja: #{pokusaj.broj_pokusaja}
+    h2 #{pokusaj.poruka}
+    if !pokusaj.zavrsena
+      form(action="/", method="POST")
+        input(type="number", name="pokusaj")
+        input(type="submit", value="Pogodi")
+    else
+      a(href="/") Nova igra
