@@ -1,0 +1,32 @@
+doctype html
+html(lang='bs')
+  head
+    meta(charset='utf-8')
+    title Nacrt prijedloga aktivnosti
+    style.
+      .greska { color: #b00020; }
+      .uspjeh { color: #1b6e1b; }
+      button { margin-right: 8px; }
+  body
+    h1 Nacrt prijedloga aktivnosti
+    form#forma(action='#')
+      p
+        label(for='naslov') Naslov:
+        br
+        input#naslov(type='text', name='naslov', size='50', maxlength='100')
+      p
+        label(for='opis') Kratak opis:
+        br
+        textarea#opis(name='opis', rows='4', cols='50', maxlength='500')
+      p
+        label(for='kategorija') Kategorija:
+        br
+        select#kategorija(name='kategorija')
+          option(value='') -- odaberite --
+          each k in kategorije
+            option(value=k)= k
+      p
+        button#sacuvaj(type='button') Sačuvaj
+        button#obrisi(type='button') Obriši nacrt
+    p#poruka
+    script(src='/nacrt.js')
