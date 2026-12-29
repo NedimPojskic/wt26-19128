@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <title>WT LV9 - Zadatak 3</title>
+</head>
+<body>
+    <h2>Zadatak 3</h2>
+
+    <div>
+        <label for="vrijemeAktivnosti">Vrijeme početka aktivnosti (HH:MM):</label><br>
+        <input type="text" id="vrijemeAktivnosti" placeholder="npr. 08:30">
+        <button type="button" id="btnProvjeriVrijeme">Provjeri</button>
+        <p id="statusVremena"></p>
+    </div>
+
+    <div>
+        <label for="recenica">Rečenica sa vremenskim oznakama:</label><br>
+        <textarea id="recenica" rows="4" cols="60">08:00 Predavanje počinje u 09:15 a završava u 11:45 dok 25:00 i 12:60 nisu ispravni 23:59</textarea><br>
+        <button type="button" id="btnPronadji">Pronađi vremenske oznake</button>
+        <p>Izdvojene vremenske oznake: <span id="rezultatOznake"></span></p>
+    </div>
+
+    <script src="zadatak3.js"></script>
+    <script>
+        document.getElementById('btnProvjeriVrijeme').addEventListener('click', () => {
+            const unos = document.getElementById('vrijemeAktivnosti').value;
+            document.getElementById('statusVremena').textContent = provjeriVrijeme(unos)
+                ? 'Vrijeme je ispravno.'
+                : 'Vrijeme nije ispravno.';
+        });
+
+        function prikaziOznake() {
+            const tekst = document.getElementById('recenica').value;
+            const oznake = pronadjiVremenskeOznake(tekst);
+            document.getElementById('rezultatOznake').textContent =
+                oznake.length ? oznake.join(', ') : 'Nema pronađenih ispravnih oznaka.';
+        }
+
+        document.getElementById('btnPronadji').addEventListener('click', prikaziOznake);
+        prikaziOznake();
+    </script>
+</body>
+</html>

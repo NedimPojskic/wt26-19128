@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <title>WT LV9 - Zadatak 1</title>
+</head>
+<body>
+    <h2>Zadatak 1</h2>
+
+    <div>
+        <label for="inputA">a) Brojčana vrijednost + "_" + dva ili više znakova:</label><br>
+        <input type="text" id="inputA" placeholder="npr. 123_ab">
+        <button type="button" id="btnA">Provjeri</button>
+        <p id="resA"></p>
+    </div>
+
+    <div>
+        <label for="inputB">b) Datum (dd-mm-yyyy):</label><br>
+        <input type="text" id="inputB" placeholder="npr. 29-12-2026">
+        <button type="button" id="btnB">Provjeri</button>
+        <p id="resB"></p>
+    </div>
+
+    <script src="zadatak1.js"></script>
+    <script>
+        document.getElementById('btnA').addEventListener('click', () => {
+            const val = document.getElementById('inputA').value;
+            document.getElementById('resA').textContent = provjeriBrojIDonjuCrtu(val) ? 'Validno' : 'Nevalidno';
+        });
+
+        document.getElementById('btnB').addEventListener('click', () => {
+            const val = document.getElementById('inputB').value;
+            document.getElementById('resB').textContent = provjeriDatum(val) ? 'Validno' : 'Nevalidno';
+        });
+    </script>
+</body>
+</html>

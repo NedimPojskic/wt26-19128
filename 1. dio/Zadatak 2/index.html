@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <title>WT LV9 - Zadatak 2</title>
+</head>
+<body>
+    <h2>Zadatak 2</h2>
+
+    <label for="biljeska">Tekstualna bilješka:</label><br>
+    <textarea id="biljeska" rows="5" cols="60">Zahtjev [ABC-1234] i nalog [XYZ-9876] su odobreni. Pogrešne oznake [abC-1234] i [DEF-123] ostaju netaknute.</textarea><br><br>
+
+    <label>
+        <input type="radio" name="nacin" value="prve_dvije" checked>
+        Maskiraj prve dvije cifre ([ABC-**34])
+    </label>
+    <label>
+        <input type="radio" name="nacin" value="sve">
+        Maskiraj sve cifre ([ABC-****])
+    </label><br><br>
+
+    <button type="button" id="btnMaskiraj">Pronađi i maskiraj</button>
+
+    <p>Pronađene oznake: <span id="pronadjeneOznake"></span></p>
+    <p>Maskirani tekst:</p>
+    <pre id="maskiraniTekst"></pre>
+
+    <script src="zadatak2.js"></script>
+    <script>
+        function obradi() {
+            const tekst = document.getElementById('biljeska').value;
+            const nacin = document.querySelector('input[name="nacin"]:checked').value;
+            const oznake = pronadjiOznake(tekst);
+
+            document.getElementById('pronadjeneOznake').textContent =
+                oznake.length ? oznake.join(', ') : 'Nema pronađenih oznaka.';
+            document.getElementById('maskiraniTekst').textContent = maskirajOznake(tekst, nacin);
+        }
+
+        document.getElementById('btnMaskiraj').addEventListener('click', obradi);
+        obradi();
+    </script>
+</body>
+</html>
