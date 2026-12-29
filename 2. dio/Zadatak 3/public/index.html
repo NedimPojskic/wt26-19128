@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <title>WT LV9 - Zadatak 3</title>
+</head>
+<body>
+  <h2>Zadatak 3 - Pregled evidencije po kategorijama</h2>
+
+  <button type="button" id="btnOsvjezi">Osvježi</button>
+  <p id="poruka"></p>
+
+  <table border="1">
+    <thead>
+      <tr>
+        <th>Kategorija</th>
+        <th>Broj stavki</th>
+        <th>Ukupna količina</th>
+      </tr>
+    </thead>
+    <tbody id="tabelaKategorija"></tbody>
+  </table>
+
+  <p>Ukupan broj stavki: <strong id="ukupanBrojStavki">0</strong></p>
+  <p>Ukupna količina svih stavki: <strong id="ukupnaKolicina">0</strong></p>
+
+  <script>
+    async function ucitajPregled() {
+      const porukaEl = document.getElementById('poruka');
+      const tbody = document.getElementById('tabelaKategorija');
+      const ukupanBrojEl = document.getElementById('ukupanBrojStavki');
+      const ukupnaKolicinaEl = document.getElementById('ukupnaKolicina');
+
+      porukaEl.textContent = '';
+      tbody.textContent = '';
+
+      try {
+        const response = await fetch('/pregled');
+        const data = await response.json();
+
+        if (!response.ok || data.greska) {
+          porukaEl.textContent = data.poruka || 'Greška prilikom izvršavanja SQL upita nad bazom podataka.';
+          ukupanBrojEl.textContent = '0';
+          ukupnaKolicinaEl.textContent = '0';
+          return;
+        }
+
+        if (data.prazno || !data.kategorije || data.kategorije.length === 0) {
+          porukaEl.textContent = data.poruka || 'Tabela stavka je prazna. Nema evidentiranih stavki.';
+          ukupanBrojEl.textContent = '0';
+          ukupnaKolicinaEl.textContent = '0';
+          return;
+        }
+
+        data.kategorije.forEach((kat) => {
+          const tr = document.createElement('tr');
+          const tdKat = document.createElement('td');
+          const tdBroj = document.createElement('td');
+          const tdKol = document.createElement('td');
+
+          tdKat.textContent = kat.kategorija;
+          tdBroj.textContent = kat.brojStavki;
+          tdKol.textContent = kat.ukupnaKolicina;
+
+          tr.append(tdKat, tdBroj, tdKol);
+          tbody.appendChild(tr);
+        });
+
+        ukupanBrojEl.textContent = data.ukupanBrojStavki;
+        ukupnaKolicinaEl.textContent = data.ukupnaKolicina;
+      } catch (_err) {
+        porukaEl.textContent = 'Greška pri komunikaciji sa serverom.';
+      }
+    }
+
+    document.getElementById('btnOsvjezi').addEventListener('click', ucitajPregled);
+    ucitajPregled();
+  </script>
+</body>
+</html>

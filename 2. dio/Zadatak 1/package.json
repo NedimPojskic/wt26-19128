@@ -1,0 +1,13 @@
+{
+  "name": "wt-lv9-zadatak1",
+  "version": "1.0.0",
+  "description": "WT LV9 (2. dio) - Zadatak 1: Pregled i izdavanje artikala iz zaliha",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mysql2": "^3.11.5"
+  }
+}

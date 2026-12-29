@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <title>WT LV9 - Zadatak 1</title>
+</head>
+<body>
+  <h2>Zadatak 1 - Pregled i izdavanje artikala</h2>
+
+  <h3>Stanje zaliha</h3>
+  <button type="button" id="btnOsvjezi">Osvježi</button>
+  <table border="1">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Naziv</th>
+        <th>Količina</th>
+      </tr>
+    </thead>
+    <tbody id="tabelaArtikala"></tbody>
+  </table>
+
+  <h3>Provjera stanja jednog artikla</h3>
+  <form id="formaProvjera">
+    <label for="provjeraId">ID artikla:</label>
+    <input type="text" id="provjeraId" required>
+    <button type="submit">Provjeri</button>
+  </form>
+  <p id="porukaProvjera"></p>
+
+  <h3>Izdavanje artikla</h3>
+  <form id="formaIzdaj">
+    <label for="izdajId">ID artikla:</label>
+    <input type="text" id="izdajId" required>
+    <label for="izdajKolicina">Količina:</label>
+    <input type="text" id="izdajKolicina" required>
+    <button type="submit">Izdaj</button>
+  </form>
+  <p id="porukaIzdaj"></p>
+
+  <script>
+    async function ucitajArtikle() {
+      const tbody = document.getElementById('tabelaArtikala');
+      tbody.textContent = '';
+
+      const response = await fetch('/artikli');
+      const data = await response.json();
+
+      if (!response.ok) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 3;
+        td.textContent = data.poruka || 'Greška pri učitavanju artikala.';
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+
+      data.forEach((artikal) => {
+        const tr = document.createElement('tr');
+        const tdId = document.createElement('td');
+        const tdNaziv = document.createElement('td');
+        const tdKolicina = document.createElement('td');
+
+        tdId.textContent = artikal.id;
+        tdNaziv.textContent = artikal.naziv;
+        tdKolicina.textContent = artikal.kolicina;
+
+        tr.append(tdId, tdNaziv, tdKolicina);
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById('btnOsvjezi').addEventListener('click', ucitajArtikle);
+
+    document.getElementById('formaProvjera').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('provjeraId').value.trim();
+      const porukaEl = document.getElementById('porukaProvjera');
+
+      const response = await fetch(`/artikli/${encodeURIComponent(id)}`);
+      const data = await response.json();
+
+      if (!response.ok) {
+        porukaEl.textContent = data.poruka || 'Greška pri provjeri artikla.';
+        return;
+      }
+      porukaEl.textContent = `Artikal: ${data.naziv} (ID: ${data.id}) - dostupna količina: ${data.kolicina}`;
+    });
+
+    document.getElementById('formaIzdaj').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('izdajId').value.trim();
+      const kolicina = document.getElementById('izdajKolicina').value.trim();
+      const porukaEl = document.getElementById('porukaIzdaj');
+
+      const response = await fetch('/izdaj', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, kolicina })
+      });
+      const data = await response.json();
+
+      if (!response.ok) {
+        porukaEl.textContent = data.poruka || 'Greška pri izdavanju artikla.';
+        return;
+      }
+
+      porukaEl.textContent = `${data.poruka} Preostalo na stanju: ${data.preostalo}`;
+      await ucitajArtikle();
+    });
+
+    ucitajArtikle();
+  </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <title>WT LV9 - Zadatak 2</title>
+</head>
+<body>
+  <h2>Zadatak 2 - Javni pregled prijava</h2>
+
+  <button type="button" id="btnOsvjezi">Osvježi</button>
+  <table border="1">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Naziv</th>
+      </tr>
+    </thead>
+    <tbody id="tabelaPrijava"></tbody>
+  </table>
+
+  <h3>Pretraga prijave po ID-u</h3>
+  <form id="formaPretraga">
+    <label for="prijavaId">ID prijave:</label>
+    <input type="text" id="prijavaId" required>
+    <button type="submit">Prikaži</button>
+  </form>
+  <p id="rezultatPretrage"></p>
+
+  <script>
+    async function ucitajPrijave() {
+      const tbody = document.getElementById('tabelaPrijava');
+      tbody.textContent = '';
+
+      const response = await fetch('/prijave');
+      const data = await response.json();
+
+      if (!response.ok) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 2;
+        td.textContent = data.poruka || 'Greška pri učitavanju prijava.';
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+
+      data.forEach((prijava) => {
+        const tr = document.createElement('tr');
+        const tdId = document.createElement('td');
+        const tdNaziv = document.createElement('td');
+
+        tdId.textContent = prijava.id;
+        tdNaziv.textContent = prijava.naziv;
+
+        tr.append(tdId, tdNaziv);
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById('btnOsvjezi').addEventListener('click', ucitajPrijave);
+
+    document.getElementById('formaPretraga').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('prijavaId').value.trim();
+      const rezultatEl = document.getElementById('rezultatPretrage');
+
+      const response = await fetch(`/prijave/${encodeURIComponent(id)}`);
+      const data = await response.json();
+
+      if (!response.ok) {
+        rezultatEl.textContent = data.poruka || 'Greška pri dohvatu prijave.';
+        return;
+      }
+      rezultatEl.textContent = `Prijava #${data.id}: ${data.naziv}`;
+    });
+
+    ucitajPrijave();
+  </script>
+</body>
+</html>
